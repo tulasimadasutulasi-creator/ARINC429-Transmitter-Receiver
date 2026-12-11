@@ -6,29 +6,28 @@ This project focuses on the design and simulation of an ARINC 429 Transmitter an
 
 ARINC 429 is a digital communication protocol widely used in aircraft avionics systems to exchange information between electronic equipment.
 
-The project demonstrates data transmission and reception through an internal loopback connection.
+This project demonstrates data transmission and reception through an internal loopback connection.
 
 ## 2. Project Objectives
 
 - Design an ARINC 429 transmitter and receiver using Verilog HDL.
 - Implement odd parity generation and checking.
-- Implement parallel-to-serial and serial-to-parallel data conversion.
+- Perform parallel-to-serial and serial-to-parallel data conversion.
 - Develop BPRZ encoding and decoding logic models.
 - Verify data transmission and reception through simulation.
-- Analyze the synthesized RTL design.
+- Analyze the synthesized RTL design and resource utilization.
 
 ## 3. ARINC 429 Protocol
 
 ARINC 429 is a one-way serial communication protocol used in avionics systems.
 
-**Important features:**
-
+**Key Features:**
 - Data word length: 32 bits.
 - Communication: One transmitter to one or more receivers.
 - Encoding: Bipolar Return-to-Zero (BPRZ).
 - Parity: Odd parity.
 - Data rates: 12.5 kbps and 100 kbps.
-- A 4-bit-time gap is used between consecutive words.
+- A 4-bit-time gap between consecutive words.
 
 ### ARINC 429 Word Format
 
@@ -42,121 +41,120 @@ ARINC 429 is a one-way serial communication protocol used in avionics systems.
 
 ## 4. Project Architecture
 
-The project uses the following functional architecture:
+The design consists of the following functional blocks:
 
-```text
-       31-bit Input Data
-               |
-               v
-      Odd Parity Generator
-               |
-               v
-       TX Shift Register
-               |
-               v
-        BPRZ Encoder
-               |
-               v
-       Internal Loopback
-               |
-               v
-        BPRZ Decoder
-               |
-               v
-       RX Shift Register
-               |
-               v
-         Parity Checker
-               |
-               v
-       Received 32-bit Data
+1. 31-bit input data
+2. Odd parity generator
+3. Transmitter shift register
+4. BPRZ encoder
+5. Internal loopback connection
+6. BPRZ decoder
+7. Receiver shift register
+8. Parity checker
+9. Received 32-bit data
 
- TX Controller and Timing control the transmitter.
- RX Controller manages the receiver operation.
-```
+The transmitter controller and timing unit manage transmission, while the receiver controller manages data reception.
 
-## 5. Project Modules
+## 5. Verilog Modules
 
 | Module | Description |
 |---|---|
-| arinc429_top.v | Top-level module connecting transmitter and receiver |
+| arinc429_top.v | Top-level transmitter and receiver |
 | arinc_parity.v | Generates odd parity |
-| arinc_parity_checker.v | Checks received word parity |
-| arinc_tx_shift.v | Converts parallel data into serial data |
-| arinc_rx_shift.v | Converts serial data into parallel data |
-| arinc_bprz_encoder.v | Implements BPRZ encoding logic model |
-| arinc_bprz_decoder.v | Implements BPRZ decoding logic model |
-| arinc_tx_controller.v | Controls transmitter operation |
-| arinc_rx_controller.v | Controls receiver operation |
-| arinc_tx_timing.v | Generates bit timing signals |
+| arinc_parity_checker.v | Checks received parity |
+| arinc_tx_shift.v | Parallel-to-serial conversion |
+| arinc_rx_shift.v | Serial-to-parallel conversion |
+| arinc_bprz_encoder.v | BPRZ encoding logic |
+| arinc_bprz_decoder.v | BPRZ decoding logic |
+| arinc_tx_controller.v | Transmitter control |
+| arinc_rx_controller.v | Receiver control |
+| arnic_tx_timing.v | Transmitter timing generation |
 
-## 6. Simulation and Verification
+## 6. Simulation Results
 
-The transmitter and receiver were integrated using an internal loopback connection.
+The complete transmitter and receiver design was verified using an internal loopback connection in Xilinx Vivado 2023.1.
 
-The simulation was performed using Xilinx Vivado 2023.1.
-
-**Simulation result:**
+**Test Case: Loopback Verification**
 
 - Expected Word: `81234567`
 - Received Word: `81234567`
-- Result: **PASS – Loopback data matched successfully.**
+- Result: PASS – ARINC 429 Loopback Success.
 
-Individual modules were also tested through simulation.
+The received data matched the expected data successfully.
 
-## 7. Synthesis Results
+### Simulation Waveform
+
+![ARINC 429 Simulation Result](01_Simulation_Pass.png)
+
+## 7. RTL Schematic
+
+The RTL schematic shows the interconnection of the transmitter, receiver, parity, encoding, decoding, shift-register and timing modules.
+
+![ARINC 429 RTL Schematic](02_RTL_Schematic.png)
+
+## 8. Synthesis Results
 
 The design was synthesized using Xilinx Vivado 2023.1.
 
-**Selected FPGA part:** `xc7a35tcpg236-1`
+**Selected FPGA Device:** `xc7a35tcpg236-1`
 
-| Resource | Utilization |
+### Resource Utilization
+
+| Resource | Used |
 |---|---:|
 | Slice LUTs | 59 |
-| Slice Registers | 108 |
-| Bonded IOB | 71 |
+| Slice Registers (FF) | 108 |
+| Bonded I/O | 71 |
 | BUFGCTRL | 1 |
 
-These values are from the Vivado synthesis report for this project.
+### Synthesis Device View
 
-## 8. Tools and Technologies
+![Synthesis Device View](03_Synthesis_Device.png)
+
+### Utilization Report
+
+![Resource Utilization Report](04_Utilization_Report.png)
+
+## 9. Tools and Technologies
 
 - Verilog HDL
 - Xilinx Vivado 2023.1
 - RTL Design
-- Functional Simulation
+- Behavioral Simulation
 - RTL Synthesis
 
-## 9. Applications of ARINC 429
+## 10. Applications
+
+ARINC 429 communication is used in avionics applications such as:
 
 - Aircraft navigation systems
-- Flight management systems
-- Air data computers
+- Flight Management Systems (FMS)
+- Air Data Computers
 - Autopilot systems
 - Avionics displays
 
-## 10. Project Limitations
+## 11. Project Limitations
 
 - The project was developed and verified using simulation and synthesis only.
 - No physical FPGA board testing was performed.
 - The BPRZ encoder and decoder are logical simulation models.
 - A real ARINC 429 interface requires suitable physical line-driver and receiver hardware.
 
-## 11. Learning Outcomes
+## 12. Learning Outcomes
 
 Through this project, I gained practical knowledge of:
 
 - Verilog HDL design.
 - Digital communication concepts.
-- Finite State Machine (FSM) control.
-- Shift registers.
+- Shift registers and FSM-based control.
 - Parity generation and checking.
-- Simulation and RTL synthesis using Vivado.
+- Serial data transmission and reception.
+- Functional simulation and RTL synthesis using Vivado.
 
 ---
 
 **Project Title:** Design and Simulation of ARINC 429 Transmitter and Receiver using Verilog HDL
 
-**Tool:** Xilinx Vivado 2023.1
-
 **Hardware Description Language:** Verilog HDL
+
+**Development Tool:** Xilinx Vivado 2023.1
