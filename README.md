@@ -150,6 +150,29 @@ Through this project, I gained practical knowledge of:
 - Parity generation and checking.
 - Serial data transmission and reception.
 - Functional simulation and RTL synthesis using Vivado.
+- ---
+
+## 13. Project Results
+
+### 1. Simulation Result
+The simulation successfully verified ARINC 429 data transmission and reception using an internal loopback connection.
+
+![Simulation Result](01_Simulation_Pass.png)
+
+### 2. RTL Schematic
+The RTL schematic shows the internal architecture and interconnection of the transmitter and receiver modules.
+
+![RTL Schematic](02_RTL_Schematic.png)
+
+### 3. FPGA Synthesis Device View
+The synthesized design was mapped to the selected FPGA device using Xilinx Vivado 2023.1.
+
+![Synthesis Device](03_Synthesis_Device.png)
+
+### 4. Resource Utilization
+The synthesis report shows the FPGA resource utilization.
+
+![Utilization Report](04_Utilization_Report.png)
 
 ---
 
